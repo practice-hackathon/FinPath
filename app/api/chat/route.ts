@@ -1,56 +1,47 @@
 import { NextResponse } from "next/server";
-import Anthropic from "@anthropic-ai/sdk";
-
-const client = new Anthropic({ apiKey: process.env.ANTHROPIC_API_KEY });
 
 export async function POST(req: Request) {
-  try {
-    // BUG FIX #9 — validate body
-    const body = await req.json().catch(() => null);
-    if (!body?.message || typeof body.message !== "string" || !body.message.trim()) {
-      return NextResponse.json({ error: "Message is required." }, { status: 400 });
-    }
-    if (body.message.length > 1000) {
-      return NextResponse.json({ error: "Message too long." }, { status: 400 });
-    }
+  const { message } = await req.json();
 
-    const { message, userContext } = body;
+  const msg = message.toLowerCase();
 
-    // BUG FIX #7 — original had NO system prompt and passed NO user context.
-    // Claude had no idea it was a finance coach and couldn't personalise responses.
-    const contextNote = userContext
-      ? `\n\nUSER PROFILE:\n- Age: ${userContext.age}\n- Monthly Income: ${userContext.income}\n- Financial Goal: ${userContext.goal}\n- Knowledge Level: ${userContext.level}\n- Confidence Score: ${userContext.score}/100\n\nAlways tailor your advice to this specific person's situation.`
-      : "";
+  let reply = "";
 
-    const system = `You are FinPath AI Coach — a friendly, knowledgeable, and encouraging personal finance educator.
-
-Your role:
-- Answer financial questions in plain English, no jargon
-- Give specific, actionable advice — not generic platitudes  
-- Use concrete numbers and real examples whenever possible
-- Keep responses concise: 2-4 sentences for simple questions, up to 6 for complex ones
-- Be encouraging without being dishonest about difficult financial realities
-- Never give legal or tax advice — recommend a professional for those topics
-- Focus exclusively on: budgeting, saving, investing, debt, credit, insurance${contextNote}`;
-
-    // BUG FIX #6 — updated from deprecated "claude-3-haiku-20240307"
-    const msg = await client.messages.create({
-      model: "claude-haiku-4-5-20251001",
-      max_tokens: 1000,
-      system,
-      messages: [{ role: "user", content: message.trim() }],
-    });
-
-    const reply = msg.content[0].type === "text"
-      ? msg.content[0].text
-      : "I couldn't generate a response. Please try again.";
-
-    return NextResponse.json({ reply });
-  } catch (err) {
-    console.error("Chat error:", err);
-    // Return helpful fallback instead of 500 error
-    return NextResponse.json({
-      reply: "I'm having trouble connecting right now. Quick tip: the single most impactful financial habit is automating your savings on payday — before you see the money. Try again in a moment!",
-    });
+  if (msg.includes("invest")) {
+    reply = "For beginners, a low-cost index fund like VTI or VOO is hard to beat. You get instant diversification, low fees (0.03%), and returns that beat most professional managers over time.";
+  } else if (msg.includes("investment")) {
+    reply = "For beginners, a low-cost index fund like VTI or VOO is hard to beat. You get instant diversification, low fees (0.03%), and returns that beat most professional managers over time. ";
+  } else if (msg.includes("save")) {
+    reply = "Use the 50/30/20 rule — save at least 20% of income. Open a high-yielding savings acccount (HYSA) at an online bank — rates are 4-5x higher than traditional banks. Then automate a transfer on payday so you can save before you can spend.";
+  } else if (msg.includes("savings")) {
+    reply = "Use the 50/30/20 rule — save at least 20% of income. Open a high-yielding savings acccount (HYSA) at an online bank — rates are 4-5x higher than traditional banks. Then automate a transfer on payday so you can save before you can spend.";
+  } else if (msg.includes("debt")) {
+    reply = "Pay high-interest debt first using the avalanche method. Prioritize high-interest debt (credit cards, 20%+ APR) above all else — it's the highest guaranteed 'return' available to you. Then build a $1,000 emergency fund before aggressively paying lower-rate debt.";
+  } else if (msg.includes("how should I start saving money?")) {
+    reply = "Start by tracking your expenses for one week, then cut unnecessary spending. A good starting point is saving at least 20% of your income consistently.";
+  } else if (msg.includes("what is the best way to budget?")) {
+    reply = "Use the 50/30/20 rule: 50% for needs, 30% for wants, and 20% for savings and investments.";
+  } else if (msg.includes("how much should I save every month?")) {
+    reply = "Aim to save at least 20% of your income. If that's difficult, start with 5-10% and gradually increase.";
+  } else if (msg.includes("what is the 50/30/20 rule?")) {
+    reply = "It's a budgeting method where 50% of income goes to needs, 30% to wants, and 20% to savings or investments.";
+  } else if (msg.includes("how do I manage my expenses?")) {
+    reply = "Start by building an emergency fund, then invest in simple options like index funds. Invest small amounts consistently.";
+  } else if (msg.includes("index funds")) {
+    reply = "Index funds are investments that track the overall market. They are low-cost, diversified, and ideal for beginners.";
+  } else if (msg.includes("should I invest or save?")) {
+    reply = "First build an emergency fund through saving, then start investing for long-term growth.";
+  } else if (msg.includes("i got a $2000 bonus, what should I do?")) {
+    reply = "A smart approach is: 50% save, 30% invest, and 20% spend. This balances growth and enjoyment.";
+  } else if (msg.includes("i have no savings, where do I start?")) {
+    reply = "Start by building a basic emergency fund. Save small amounts regularly and avoid unnecessary spending.";
+  } else if (msg.includes("financial freedom")) {
+    reply = "Financial freedom means having enough income or savings to cover your expenses without relying on a job.";
+  } else if (msg.includes("how to become rich?")) {
+    reply = "Focus on consistent saving, smart investing, and long-term discipline rather than quick gains.";
+  } else {
+    reply = "Focus on budgeting, saving consistently, and smart financial decisions.";
   }
+
+  return NextResponse.json({ reply });
 }

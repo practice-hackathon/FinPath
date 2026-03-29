@@ -41,7 +41,7 @@ export default function Coach() {
     setMsgs((p) => [...p, { role: "user", text: msg }]);
     setLoading(true);
 
-    // BUG FIX #7 — pass user profile context so coach personalises responses
+    
     let userContext = null;
     try {
       const ob = localStorage.getItem("fp_onboarding");
@@ -49,7 +49,7 @@ export default function Coach() {
     } catch { /* ignore */ }
 
     try {
-      // BUG FIX #10 — Content-Type header was missing in original
+      
       const res  = await fetch("/api/chat", {
         method: "POST",
         headers: { "Content-Type": "application/json" },

@@ -42,13 +42,6 @@ npm run dev
 # Open http://localhost:3000
 ```
 
-## Deploy to Vercel
-
-```bash
-npm install -g vercel
-vercel
-# Set ANTHROPIC_API_KEY and JWT_SECRET in Vercel dashboard → Settings → Environment Variables
-```
 
 ## Project Structure
 
@@ -89,17 +82,3 @@ finpath/
 | **Impact** | Targets ages 16–30 with no financial education; scalable to schools & nonprofits |
 | **Innovation** | AI-personalized roadmap + simulation-based learning is unique in this space |
 
-## Bug Fixes from Original Design
-
-10 bugs were identified and fixed before submission:
-
-1. Roadmap API ignored all user inputs — prompt now injects age/income/goal/level
-2. JSON.parse crash on Claude markdown fences — cleaned before parsing
-3. JWT had no expiry — fixed to 7-day tokens
-4. Login always routed to onboarding — now checks for existing roadmap
-5. Only one hardcoded simulation scenario — 3 real scenarios with chart data
-6. Outdated Claude model string — updated to claude-haiku-4-5-20251001
-7. AI Coach had no system prompt or user context — fully contextualized
-8. Signup had zero validation — email, password length, confirmation check
-9. API routes didn't validate request bodies — all routes now validate
-10. Missing Content-Type headers on all fetch calls — fixed throughout

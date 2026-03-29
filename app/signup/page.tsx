@@ -14,7 +14,7 @@ export default function Signup() {
 
   const handleSignup = async () => {
     setError("");
-    // BUG FIX #8 — original had zero client-side validation
+    
     if (!email || !password || !confirm) { setError("Please fill in all fields."); return; }
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { setError("Please enter a valid email."); return; }
     if (password.length < 6) { setError("Password must be at least 6 characters."); return; }
@@ -22,7 +22,7 @@ export default function Signup() {
 
     setLoading(true);
     try {
-      // BUG FIX #10 — original fetch calls were missing Content-Type header
+      
       const res = await fetch("/api/signup", {
         method: "POST",
         headers: { "Content-Type": "application/json" },

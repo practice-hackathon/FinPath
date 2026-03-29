@@ -57,7 +57,7 @@ export default function Onboarding() {
       const data = await res.json();
       if (!res.ok) throw new Error(data.error || "Generation failed");
 
-      // BUG FIX #2 — validate array shape before storing
+      
       if (!Array.isArray(data.roadmap) || !data.roadmap[0]?.title) {
         throw new Error("Malformed roadmap response");
       }

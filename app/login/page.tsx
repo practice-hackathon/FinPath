@@ -22,7 +22,7 @@ function LoginForm() {
     if (!email || !password) { setError("Please enter your email and password."); return; }
     setLoading(true);
     try {
-      // BUG FIX #10 — Content-Type header
+      
       const res = await fetch("/api/login", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -34,7 +34,7 @@ function LoginForm() {
       localStorage.setItem("fp_token", data.token);
       localStorage.setItem("fp_email", email.toLowerCase());
 
-      // BUG FIX #4 — original always pushed to /onboarding even if roadmap existed
+      
       const existingRoadmap = localStorage.getItem("fp_roadmap");
       if (existingRoadmap && existingRoadmap !== "null") {
         router.push("/dashboard");

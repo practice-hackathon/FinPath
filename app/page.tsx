@@ -5,7 +5,7 @@ import { motion } from "framer-motion";
 
 const stats = [
   { num: "60%",  label: "of adults lack basic financial literacy" },
-  { num: "5–7",  label: "personalized modules per user" },
+  { num: "5-7",  label: "personalized modules per user" },
   { num: "AI",   label: "coach available 24 / 7" },
 ];
 
@@ -130,6 +130,121 @@ export default function Home() {
           ))}
         </motion.div>
       </div>
+      {/* how it Works */}
+      <section className="py-20 px-6 text-center">
+  <h2 className="text-3xl font-bold text-white mb-10">
+    How FinPath Works
+  </h2>
+
+  <div className="grid md:grid-cols-4 gap-8 max-w-6xl mx-auto">
+    
+    <div className="bg-white/5 p-6 rounded-xl border border-white/10">
+      <h3 className="text-lg font-semibold text-emerald-400 mb-2">1. Quick Quiz</h3>
+      <p className="text-gray-300 text-sm">
+        Answer a few questions about your income and goals.
+      </p>
+    </div>
+
+    <div className="bg-white/5 p-6 rounded-xl border border-white/10">
+      <h3 className="text-lg font-semibold text-emerald-400 mb-2">2. Personalized Roadmap</h3>
+      <p className="text-gray-300 text-sm">
+        Get a tailored financial learning path just for you.
+      </p>
+    </div>
+
+    <div className="bg-white/5 p-6 rounded-xl border border-white/10">
+      <h3 className="text-lg font-semibold text-emerald-400 mb-2">3. Learn by Doing</h3>
+      <p className="text-gray-300 text-sm">
+        Practice with real-world financial scenarios.
+      </p>
+    </div>
+
+    <div className="bg-white/5 p-6 rounded-xl border border-white/10">
+      <h3 className="text-lg font-semibold text-emerald-400 mb-2">4. AI Guidance</h3>
+      <p className="text-gray-300 text-sm">
+        Get instant help from your financial AI coach.
+      </p>
+    </div>
+
+  </div>
+</section>
+{/*DEMO SECTION */}
+<section className="py-28 px-6 text-center relative">
+
+  <h2 className="text-4xl md:text-5xl font-bold text-white mb-4">
+    Learn Through Real Scenarios
+  </h2>
+
+  <p className="text-emerald-300 text-sm mb-2">
+    Simulate real financial decisions instantly
+  </p>
+
+  <p className="text-gray-400 mb-16 max-w-2xl mx-auto">
+    Make financial decisions in realistic situations and instantly see their impact.
+  </p>
+
+  <div className="max-w-3xl mx-auto relative">
+
+    {/* Glow Background */}
+    <div className="absolute inset-0 bg-gradient-to-r from-emerald-500/20 to-blue-500/20 blur-2xl opacity-40 rounded-2xl"></div>
+
+    {/* Card */}
+    <div className="relative backdrop-blur-xl bg-white/5 border border-white/10 rounded-2xl p-10 shadow-2xl">
+
+      <p className="text-emerald-400 font-semibold mb-4 tracking-wide">
+        INTERACTIVE SIMULATION
+      </p>
+
+      <h3 className="text-xl md:text-2xl text-white mb-6 font-semibold">
+        You received a $2,000 bonus. What do you do?
+      </h3>
+
+      {/* BUTTONS */}
+      <div className="flex flex-col sm:flex-row justify-center gap-4 mb-8">
+
+        <button
+          onClick={() => {
+            const el = document.getElementById("result");
+            if (el) el.innerText = "✔ Saving keeps your money safe but limits growth.";
+          }}
+          className="bg-gradient-to-r from-emerald-400 to-emerald-600 hover:scale-105 transition px-6 py-3 rounded-lg text-white font-medium shadow-lg"
+        >
+          Save It
+        </button>
+
+        <button
+          onClick={() => {
+            const el = document.getElementById("result");
+            if (el) el.innerText = "📈 Investing can grow your money over time with some risk.";
+          }}
+          className="bg-gradient-to-r from-blue-400 to-blue-600 hover:scale-105 transition px-6 py-3 rounded-lg text-white font-medium shadow-lg"
+        >
+          Invest It
+        </button>
+
+        <button
+          onClick={() => {
+            const el = document.getElementById("result");
+            if (el) el.innerText = "⚠ Spending gives instant satisfaction but no future benefit.";
+          }}
+          className="bg-gray-700 hover:bg-gray-600 hover:scale-105 transition px-6 py-3 rounded-lg text-white font-medium shadow-lg"
+        >
+          Spend It
+        </button>
+
+      </div>
+
+      {/* RESULT BOX */}
+      <div className="bg-white/5 border border-white/10 rounded-lg p-5 mt-4">
+        <p className="text-xs text-gray-400 mb-1">AI Insight</p>
+        <p id="result" className="text-white text-sm">
+          Choose an option to see the impact.
+        </p>
+      </div>
+
+    </div>
+  </div>
+</section>
     </main>
   );
 }
